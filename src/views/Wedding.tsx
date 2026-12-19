@@ -38,7 +38,7 @@ export function WeddingView() {
   return (
     <div className="wed-page">
       <section className="wed-hero">
-        <picture><source media="(max-width: 720px)" srcSet={SITE.hero.wedding.tall} /><Img src={SITE.hero.wedding.wide} alt="Two men in ivory and maroon kurtas in front of an arch" eager width={1920} height={900} /></picture>
+        <picture><source media="(max-width: 720px)" srcSet={SITE.hero.wedding.tall} /><Img src={SITE.hero.wedding.wide} alt="A groom in an ivory sherwani seated beside a bride in a red lehenga" eager width={1920} height={900} /></picture>
         <div className="wed-hero-copy"><h1 className="serif">THE WEDDING EDIT</h1><div className="gold-rule" /><p>Celebrate every occasion in style.</p><button type="button" className="btn btn-gold" onClick={scroll}>Explore Collection</button></div>
       </section>
       <div className="wrap page-pad">

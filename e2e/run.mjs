@@ -183,25 +183,25 @@ await test("05 Promotions: two tracks + three shirts = 2,399", async (p) => {
   for (let i = 0; i < 3; i++) { await p.locator(".elig").nth(i).getByRole("button", { name: "Select" }).click(); const d = p.getByRole("dialog", { name: "Choose colour and size" }); await d.locator("[data-size]:not([disabled])").first().click(); await d.getByRole("button", { name: "Add to combo" }).click(); }
   await p.locator(".tray").getByRole("button", { name: "Add Combo to Bag" }).click(); await p.keyboard.press("Escape");
   expect(await bagTotal(p)).toBe("₹2,399");
-  await p.getByLabel("Demo coupon code").fill("MAMBA10"); await p.getByRole("button", { name: "Apply" }).click(); expect(await total(p)).toBe("₹2,159.10");
+  await p.getByLabel("Demo coupon code").fill("HUB10"); await p.getByRole("button", { name: "Apply" }).click(); expect(await total(p)).toBe("₹2,159.10");
 });
 
 // ---- 06 Persistence
-await test("06 Persistence: refresh, MAMBA10, removal restores", async (p) => {
+await test("06 Persistence: refresh, HUB10, removal restores", async (p) => {
   await go(p, `/products/${TR1}`); await p.getByRole("button", { name: "Save to wishlist" }).first().click();
   await addVariant(p, TR1, "Black", "L", 2); await p.reload({ waitUntil: "networkidle" });
   await expect(p.locator('header a[aria-label^="Wishlist"]')).toHaveAttribute("aria-label", "Wishlist, 1 saved"); await expect(bagBtn(p)).toHaveAttribute("aria-label", "Bag, 2 items");
   await go(p, "/cart"); expect(await total(p)).toBe("₹1,199");
   const inp = p.getByLabel("Demo coupon code"); await inp.fill("WRONG"); await p.getByRole("button", { name: "Apply" }).click(); await expect(p.getByText("That coupon code isn’t valid")).toBeVisible();
-  await inp.fill("mamba10"); await p.getByRole("button", { name: "Apply" }).click(); expect(await total(p)).toBe("₹1,079.10"); await expect(p.locator(".sum")).toContainText("−₹119.90");
-  await expect(p.locator(".coupon-on")).toContainText("MAMBA10 applied"); await expect(p.getByLabel("Demo coupon code")).toHaveCount(0);
+  await inp.fill("hub10"); await p.getByRole("button", { name: "Apply" }).click(); expect(await total(p)).toBe("₹1,079.10"); await expect(p.locator(".sum")).toContainText("−₹119.90");
+  await expect(p.locator(".coupon-on")).toContainText("HUB10 applied"); await expect(p.getByLabel("Demo coupon code")).toHaveCount(0);
   await p.reload({ waitUntil: "networkidle" }); expect(await total(p)).toBe("₹1,079.10");
   await p.getByRole("button", { name: "Remove coupon" }).click(); expect(await total(p)).toBe("₹1,199");
   await p.getByRole("button", { name: "Remove Premium Relaxed Fit Track Pants" }).click(); await expect(p.getByRole("heading", { name: "Your bag is empty" })).toBeVisible();
   await p.locator(".toast button", { hasText: "Undo" }).click(); await expect(p.locator(".cline")).toHaveCount(1); expect(await total(p)).toBe("₹1,199");
 });
 await test("06 Persistence: bad saved data is validated", async (p, ctx) => {
-  await go(p, "/"); await p.evaluate(() => localStorage.setItem("mamba-demo-state-v1", JSON.stringify({ state: { lines: [{ sku: "NOPE", qty: 3 }, { sku: "MB-TR1-BLA-L", qty: 99 }], wishlist: ["zz", "tr1"], coupon: "BAD", recent: ["x"] }, version: 1 })));
+  await go(p, "/"); await p.evaluate(() => localStorage.setItem("clothinghub-demo-state-v1", JSON.stringify({ state: { lines: [{ sku: "NOPE", qty: 3 }, { sku: "CH-TR1-BLA-L", qty: 99 }], wishlist: ["zz", "tr1"], coupon: "BAD", recent: ["x"] }, version: 1 })));
   await p.reload({ waitUntil: "networkidle" }); await expect(bagBtn(p)).toHaveAttribute("aria-label", "Bag, 3 items"); await expect(p.locator('header a[aria-label^="Wishlist"]')).toHaveAttribute("aria-label", "Wishlist, 1 saved");
 });
 await test("06 Wishlist: size required, move to bag removes saved, empty state", async (p) => {
@@ -220,13 +220,13 @@ await test("07 Checkout: validation, delivery, double click, no network side eff
   await p.getByRole("button", { name: "Place Demo Order" }).click(); for (const m of ["Enter the customer name.", "10-digit mobile number", "Enter the street address.", "Choose a state.", "6-digit PIN"]) await expect(p.getByText(m)).toBeVisible();
   await p.getByRole("button", { name: "Use Sample Details" }).click(); await expect(p.getByLabel("Customer name")).toHaveValue("Demo Customer");
   const place = p.getByRole("button", { name: "Place Demo Order" }); await place.dblclick();
-  await expect(p.getByRole("heading", { name: "Demo Order Successful!" })).toBeVisible(); await expect(p.getByText("Order ID — DEMO-1024")).toBeVisible(); await expect(p.getByText("Thank you for shopping with Mamba Boutique.")).toBeVisible();
+  await expect(p.getByRole("heading", { name: "Demo Order Successful!" })).toBeVisible(); await expect(p.getByText("Order ID — DEMO-1024")).toBeVisible(); await expect(p.getByText("Thank you for shopping with Clothing Hub.")).toBeVisible();
   await expect(bagBtn(p)).toHaveAttribute("aria-label", "Bag, 0 items"); await p.getByRole("link", { name: "Continue Shopping" }).click(); await expect(p).toHaveURL(/\/shop/);
 });
 await test("07 Checkout: pickup availability, shortage, wishlist kept, reset", async (p) => {
   await go(p, `/products/${TR1}`); await p.getByRole("button", { name: "Save to wishlist" }).first().click();
   await addVariant(p, TR1, "Grey", "XL", 3); await go(p, "/cart?step=checkout"); await p.getByRole("radio", { name: "Store Pickup" }).click();
-  const th = p.locator(".pick", { hasText: "Thane East" }), mu = p.locator(".pick", { hasText: "Mulund West" });
+  const th = p.locator(".pick", { hasText: "Store 1" }), mu = p.locator(".pick", { hasText: "Store 2" });
   await expect(th).toContainText("Can’t fill every unit"); await expect(th).toContainText("need 3, has 2"); await expect(th.locator("input")).toBeDisabled(); await expect(mu.locator("input")).toBeEnabled();
   await p.getByRole("button", { name: "Place Demo Order" }).click(); await expect(p.getByText("Choose a branch for pickup.")).toBeVisible();
   await p.getByLabel("Customer name").fill("Demo Customer"); await p.getByLabel("Mobile number").fill("9000000001"); await mu.click(); await p.getByRole("button", { name: "Place Demo Order" }).click();
@@ -236,13 +236,13 @@ await test("07 Checkout: pickup availability, shortage, wishlist kept, reset", a
   await expect(p.getByText("No branch has every unit in your bag right now.")).toBeVisible(); await p.getByRole("button", { name: "Switch to Home Delivery" }).click(); await expect(p.getByLabel("Street address")).toBeVisible();
   await p.getByRole("contentinfo").getByRole("button", { name: "Reset demo" }).click(); await expect(p.locator(".toast")).toContainText("Demo reset");
   await expect(bagBtn(p)).toHaveAttribute("aria-label", "Bag, 0 items"); await expect(p.locator('header a[aria-label^="Wishlist"]')).toHaveAttribute("aria-label", "Wishlist, 0 saved");
-  expect(JSON.parse((await p.evaluate(() => localStorage.getItem("mamba-demo-state-v1"))) ?? '{"state":{"lines":[],"wishlist":[]}}').state).toMatchObject({ lines: [], wishlist: [], coupon: null });
+  expect(JSON.parse((await p.evaluate(() => localStorage.getItem("clothinghub-demo-state-v1"))) ?? '{"state":{"lines":[],"wishlist":[]}}').state).toMatchObject({ lines: [], wishlist: [], coupon: null });
 });
 
 // ---- extras: enquiry, mobile layout, keyboard
 await test("WhatsApp enquiry is a draft only", async (p, ctx) => {
   await go(p, `/products/${TR1}?colour=Black&size=L`); await p.getByRole("button", { name: "WhatsApp enquiry", exact: true }).click(); const d = p.getByRole("dialog", { name: "WhatsApp enquiry preview" });
-  await expect(d.locator(".draft")).toContainText("Hello Mamba Boutique, is Premium Relaxed Fit Track Pants, code MB-TR1-BLA-L, in Black, size L available at Thane East? "); await expect(d.locator(".draft")).toContainText("/products/premium-relaxed-fit-track-pants?colour=Black&size=L");
+  await expect(d.locator(".draft")).toContainText("Hello Clothing Hub, is Premium Relaxed Fit Track Pants, code CH-TR1-BLA-L, in Black, size L available at Store 1? "); await expect(d.locator(".draft")).toContainText("/products/premium-relaxed-fit-track-pants?colour=Black&size=L");
   await expect(d.getByRole("button", { name: "Copy Enquiry" })).toBeVisible(); await expect(d.getByRole("link", { name: /Open WhatsApp/ })).toHaveCount(0);
   await p.keyboard.press("Escape"); await p.getByRole("button", { name: "Get Directions" }).first().click(); await expect(p.getByText("Exact directions pending confirmation")).toBeVisible();
 });
@@ -261,6 +261,25 @@ await test("Home: twelve sections in order, hero carousel controls", async (p) =
   await p.getByRole("button", { name: "Pause slideshow" }).click(); await expect(p.getByRole("button", { name: "Play slideshow" })).toBeVisible();
   await p.getByRole("button", { name: "Scroll best sellers right" }).click();
   await expect(p.locator("header .strip")).toContainText("Buy Any 2 Track Pants for Just ₹1,199"); await p.getByRole("button", { name: "Next announcement" }).click(); await expect(p.locator(".strip")).toContainText("Pick Any 3 Shirts for ₹1,200"); await p.getByRole("button", { name: "Next announcement" }).click(); await p.locator(".strip-msg button").click(); await expect(p.getByRole("dialog", { name: "Store locator" })).toBeVisible();
+});
+await test("Every image loads on every page (all products, colours and routes)", async (p) => {
+  const { readFileSync } = await import("node:fs");
+  const rows = [...readFileSync("src/data/products.ts", "utf8").matchAll(/\["(\w\w\d)", "([^"]+)", "\w+", "[\w-]+", \d+, \d+, "([^"]+)"/g)].map((m) => ({ slug: m[2].toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), colours: m[3].split("|") }));
+  expect(rows.length).toBe(40);
+  const bad = [], seen = new Set(); let checked = 0, pending = 0;
+  p.on("response", (r) => { if (r.url().startsWith(BASE) && r.status() >= 400) bad.push(r.status() + " " + r.url()); });
+  const sweep = async (label) => {
+    await p.evaluate(() => { for (const i of document.images) i.loading = "eager"; });
+    await p.waitForLoadState("networkidle"); await p.waitForTimeout(200);
+    const all = await p.evaluate(() => [...document.images].map((i) => ({ u: i.currentSrc || i.src, ok: i.complete && i.naturalWidth > 0 })));
+    all.forEach((i) => { checked++; seen.add(i.u); if (!i.ok) bad.push(label + " broken: " + i.u); if (i.u.endsWith("/pending.webp")) pending++; });
+    if (await p.locator(".img-fallback").count()) bad.push(label + " shows a fallback tile");
+  };
+  for (const u of ["/", "/shop", "/shop?dept=kids", "/shop?dept=footwear", "/combos", "/wedding", "/wedding?occasion=haldi", "/wedding?occasion=reception", "/wishlist"]) { await go(p, u); await sweep(u); }
+  for (const r of rows) for (const c of r.colours) { await go(p, `/products/${r.slug}?colour=${encodeURIComponent(c)}`); await sweep(`${r.slug} ${c}`); }
+  console.log("   image elements checked:", checked, "| unique files:", seen.size, "| pending tiles:", pending);
+  if (bad.length) throw new Error([...new Set(bad)].slice(0, 8).join("\n"));
+  expect(seen.size).toBeGreaterThan(55);
 });
 await browser.close();
 const bad = results.filter((r) => !r[1]);

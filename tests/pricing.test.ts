@@ -15,7 +15,7 @@ describe("combo pricing", () => {
   it("never mixes shirts with tracks", () => { const t = priceCart([L("sh1", 2, 50000), L("tr1", 1, 69900)]); expect(t.comboSavingPaise).toBe(0); });
   it("both deals together total 2,399", () => expect(priceCart([L("tr1", 2, 69900), L("sh1", 3, 50000)]).totalPaise).toBe(239900));
   it("kids shirts are not eligible", () => expect(priceCart([L("kd1", 3, 44900)]).comboSavingPaise).toBe(0));
-  it("MAMBA10 on two tracks saves 119.90, total 1,079.10", () => { const t = priceCart([L("tr1", 2, 69900)], "mamba10"); expect(t.couponPaise).toBe(11990); expect(t.totalPaise).toBe(107910); expect(inr(t.totalPaise)).toBe("₹1,079.10"); });
+  it("HUB10 on two tracks saves 119.90, total 1,079.10", () => { const t = priceCart([L("tr1", 2, 69900)], "hub10"); expect(t.couponPaise).toBe(11990); expect(t.totalPaise).toBe(107910); expect(inr(t.totalPaise)).toBe("₹1,079.10"); });
   it("invalid coupon gives nothing", () => expect(priceCart([L("tr1", 2, 69900)], "NOPE").couponPaise).toBe(0));
   it("reports the missing unit", () => expect(priceCart([L("tr1", 1, 69900)]).offers[0].missing).toBe(1));
 });
@@ -24,7 +24,7 @@ describe("catalogue", () => {
   it("has unique SKUs", () => { const v = allVariants(); expect(new Set(v.map((x) => x.sku)).size).toBe(v.length); });
   it("matches the seeded branch stock", () => {
     const g = (c: string, s: string) => allVariants().find((v) => v.productId === "tr1" && v.colourName === c && v.size === s)!.stock;
-    expect(g("Black", "L")).toEqual({ thane: 3, mulund: 0 }); expect(g("Grey", "XL")).toEqual({ thane: 2, mulund: 4 }); expect(g("Navy", "XXL")).toEqual({ thane: 0, mulund: 0 });
+    expect(g("Black", "L")).toEqual({ store1: 3, store2: 0 }); expect(g("Grey", "XL")).toEqual({ store1: 2, store2: 4 }); expect(g("Navy", "XXL")).toEqual({ store1: 0, store2: 0 });
   });
   it("formats Indian grouping", () => { expect(inr(123456700)).toBe("₹12,34,567"); expect(inr(149900)).toBe("₹1,499"); });
 });
@@ -38,7 +38,7 @@ const F: Filters = { categories: [], q: "", min: 0, max: 2000, sizes: [], colour
 describe("filters", () => {
   it("search is case-insensitive over name, category, colour and SKU", () => {
     expect(search("TRACK").map((p) => p.id).sort()).toEqual(["tr1", "tr2", "tr3", "tr4"]);
-    expect(search("mb-tr1-bla-l").map((p) => p.id)).toEqual(["tr1"]);
+    expect(search("ch-tr1-bla-l").map((p) => p.id)).toEqual(["tr1"]);
     expect(search("zzzz")).toHaveLength(0);
   });
   it("size, colour and stock match the same variant (Black L in stock)", () => {

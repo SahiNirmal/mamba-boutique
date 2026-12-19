@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 /** Remember scroll per URL so Back from a product lands where the shopper left. */
-const KEY = (u: string) => `mamba-scroll:${u}`;
+const KEY = (u: string) => `clothinghub-scroll:${u}`;
 let poppedAt = 0;
 if (typeof window !== "undefined") window.addEventListener("popstate", () => { poppedAt = Date.now(); });
 export const saveScroll = () => { try { sessionStorage.setItem(KEY(location.pathname + location.search), String(window.scrollY)); } catch {} };

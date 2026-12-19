@@ -37,7 +37,7 @@ export function BagDrawer() {
                   <div className="stepper sm" role="group" aria-label={`Quantity of ${l.p.title}`}>
                     <button type="button" aria-label="Decrease quantity" onClick={() => setQty(l.sku, l.qty - 1)} disabled={l.qty <= 1}><Minus size={14} /></button>
                     <output>{l.qty}</output>
-                    <button type="button" aria-label="Increase quantity" onClick={() => setQty(l.sku, l.qty + 1)} disabled={l.qty >= l.v.stock.thane + l.v.stock.mulund}><Plus size={14} /></button>
+                    <button type="button" aria-label="Increase quantity" onClick={() => setQty(l.sku, l.qty + 1)} disabled={l.qty >= l.v.stock.store1 + l.v.stock.store2}><Plus size={14} /></button>
                   </div>
                   <button type="button" className="icon-btn" aria-label={`Remove ${l.p.title}`} onClick={() => { removeLine(l.sku); toast(`Removed ${l.p.title}`, { label: "Undo", run: undoRemove }); }}><Trash2 size={18} /></button>
                 </div>

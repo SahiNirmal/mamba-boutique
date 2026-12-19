@@ -9,7 +9,7 @@ export const OFFERS: Offer[] = [
 export const offerById = (id: string | null | undefined) => OFFERS.find((o) => o.id === id);
 export const offerFor = (productId: string) => OFFERS.find((o) => o.eligibleIds.includes(productId));
 
-export const COUPON = { code: "MAMBA10", percent: 10 };
+export const COUPON = { code: "HUB10", percent: 10 };
 export const isValidCoupon = (code: string) => code.trim().toUpperCase() === COUPON.code;
 
 export type PriceLine = { sku: string; productId: string; qty: number; unitPaise: number };

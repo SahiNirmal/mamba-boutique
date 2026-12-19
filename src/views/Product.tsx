@@ -125,22 +125,23 @@ function Rail({ title, items }: { title: string; items: NonNullable<ReturnType<t
 
 function Gallery({ p, media, onZoom }: { p: NonNullable<ReturnType<typeof getProduct>>; media: { src: string; alt: string; kind: string }[]; onZoom: (i: number) => void }) {
   const [i, setI] = useState(0), box = useRef<HTMLDivElement>(null), set = useUI((s) => s.set);
-  const labels: Record<string, string> = { front: "Front", back: "Back", model: "On model", fabric: "Fabric" };
+  const labels: Record<string, string> = { front: "Photo", back: "Back", model: "On model", fabric: "Fabric" };
+  const multi = media.length > 1;
   const go = (n: number) => { const el = box.current; if (!el) return; const c = Math.max(0, Math.min(media.length - 1, n)); el.scrollTo({ left: c * el.clientWidth, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); setI(c); };
   const video = PRODUCT_VIDEOS[p.id];
   return (
-    <div className="gal">
-      <div className="gal-thumbs" role="tablist" aria-label="Product views">
-        {media.map((m, n) => <button key={m.kind} type="button" role="tab" aria-selected={n === i} aria-label={`${labels[m.kind]} view`} className={n === i ? "on" : ""} onClick={() => go(n)}><Img src={m.src} alt="" name={labels[m.kind]} width={800} height={1000} /></button>)}
-        {video && <button type="button" className="vid-thumb" aria-label="Watch product video" onClick={() => set({ video: p.id })}><Img src={media[2].src} alt="" name="Video" width={800} height={1000} /><Play size={20} aria-hidden /></button>}
-      </div>
+    <div className={`gal ${multi || video ? "" : "solo"}`}>
+      {(multi || video) && <div className="gal-thumbs" role="tablist" aria-label="Product views">
+        {multi && media.map((m, n) => <button key={m.kind} type="button" role="tab" aria-selected={n === i} aria-label={`${labels[m.kind]} view`} className={n === i ? "on" : ""} onClick={() => go(n)}><Img src={m.src} alt="" name={labels[m.kind]} width={800} height={1000} /></button>)}
+        {video && <button type="button" className="vid-thumb" aria-label="Watch product video" onClick={() => set({ video: p.id })}><Img src={media[0].src} alt="" name="Video" width={800} height={1000} /><Play size={20} aria-hidden /></button>}
+      </div>}
       <div className="gal-main-wrap">
         <div className="gal-main" ref={box} onScroll={(e) => { const el = e.currentTarget; setI(Math.round(el.scrollLeft / el.clientWidth)); }} tabIndex={0} aria-label="Product images, swipe for more">
           {media.map((m, n) => <div className="gal-slide" key={m.kind}><button type="button" className="zoom-btn" aria-label={`Zoom ${labels[m.kind]} view`} onClick={() => onZoom(n)}><Img src={m.src} alt={m.alt} name={p.title} eager={n === 0} width={800} height={1000} /><span className="zoom-ic" aria-hidden="true"><Maximize2 size={18} /></span></button></div>)}
         </div>
-        <button type="button" className="icon-btn gal-arrow l" aria-label="Previous image" disabled={i === 0} onClick={() => go(i - 1)}><ChevronLeft size={22} /></button>
-        <button type="button" className="icon-btn gal-arrow r" aria-label="Next image" disabled={i === media.length - 1} onClick={() => go(i + 1)}><ChevronRight size={22} /></button>
-        <div className="dots light" aria-hidden="true">{media.map((m, n) => <span key={m.kind} className={n === i ? "on" : ""} />)}</div>
+        {multi && <button type="button" className="icon-btn gal-arrow l" aria-label="Previous image" disabled={i === 0} onClick={() => go(i - 1)}><ChevronLeft size={22} /></button>}
+        {multi && <button type="button" className="icon-btn gal-arrow r" aria-label="Next image" disabled={i === media.length - 1} onClick={() => go(i + 1)}><ChevronRight size={22} /></button>}
+        {multi && <div className="dots light" aria-hidden="true">{media.map((m, n) => <span key={m.kind} className={n === i ? "on" : ""} />)}</div>}
       </div>
     </div>
   );

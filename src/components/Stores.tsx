@@ -20,8 +20,8 @@ export function BranchCard({ b, mode }: { b: Branch; mode?: "directions" | "cont
   const set = useUI((s) => s.set);
   return (
     <article className="branch">
-      <Img className="branch-img" src={b.image} alt={`Illustrative storefront for Mamba Boutique ${b.name}`} name={b.name} width={1200} height={800} />
-      <h3 className="h-sm">Mamba Boutique, {b.name}</h3>
+      <Img className="branch-img" src={b.image} alt={`Clothing Hub sign for ${b.name}`} name={b.name} width={1200} height={800} />
+      <h3 className="h-sm">Clothing Hub, {b.name}</h3>
       <p className="muted"><MapPin size={14} aria-hidden /> {b.address ?? "Address to be confirmed"}</p>
       <p className="muted sm">{b.hours ?? "Opening hours to be confirmed"}</p>
       <div className="row-gap">
@@ -42,7 +42,7 @@ export function StoresOverlay() {
   const s = useUI((x) => x.stores), set = useUI((x) => x.set);
   return (
     <Overlay open={!!s} onClose={() => set({ stores: null })} label="Store locator" className="stores-ov">
-      {s && <div className="stores-body"><h2 className="h-md">Visit our stores</h2><p className="muted">Two branches: Thane East and Mulund West. Branch details are placeholders until the owner confirms them.</p>
+      {s && <div className="stores-body"><h2 className="h-md">Visit our stores</h2><p className="muted">Store names and details are placeholders until Clothing Hub confirms them.</p>
         <div className="stores-grid">{BRANCHES.map((b) => <BranchCard key={b.id} b={b} mode={s.branch === b.id ? s.mode : undefined} />)}</div></div>}
     </Overlay>
   );

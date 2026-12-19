@@ -5,7 +5,7 @@ import "@fontsource/bebas-neue/400.css"; import "@fontsource/playfair-display/40
 import "./globals.css";
 import { Shell } from "@/components/Shell";
 
-export const metadata: Metadata = { title: { default: "Mamba Boutique | Men’s and kids’ clothing, Thane East and Mulund West", template: "%s | Mamba Boutique" }, description: "Client preview of the Mamba Boutique online store. Sample data only." };
+export const metadata: Metadata = { title: { default: "Clothing Hub | Men’s and kids’ clothing", template: "%s | Clothing Hub" }, description: "Client preview of the Clothing Hub online store. Sample data only." };
 export const viewport: Viewport = { themeColor: "#111111", width: "device-width", initialScale: 1 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return <html lang="en-IN"><body><Shell>{children}</Shell></body></html>;

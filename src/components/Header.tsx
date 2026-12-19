@@ -7,11 +7,12 @@ import { bagCount, useShop, useUI } from "@/state/store";
 import { CATEGORY_LABEL, SITE } from "@/lib/config";
 import { DEPT_CATEGORIES } from "@/lib/catalogue";
 import { Overlay } from "./Overlay";
+import { Logo } from "./Logo";
 
 const MSGS = [
   { text: "Buy Any 2 Track Pants for Just ₹1,199", href: "/combos?offer=tracks" },
   { text: "Pick Any 3 Shirts for ₹1,200", href: "/combos?offer=shirts" },
-  { text: "Visit Us at Thane East & Mulund West", href: "" },
+  { text: "Visit Our Stores", href: "" },
 ];
 function Announcement() {
   const [i, setI] = useState(0), [paused, setPaused] = useState(false), [hold, setHold] = useState(false), [reduced, setReduced] = useState(false);
@@ -54,7 +55,7 @@ export function Header() {
       <div className="nav-row" onMouseLeave={() => hover(null, 120)}>
         <div className="nav-in">
           <button type="button" className="icon-btn burger" aria-label="Open menu" onClick={() => set({ mobileMenu: true })}><Menu size={24} /></button>
-          <Link href="/" className="wordmark" aria-label="Mamba Boutique, home">MAMBA <span>BOUTIQUE</span></Link>
+          <Link href="/" className="wordmark" aria-label="Clothing Hub, home"><Logo /></Link>
           <nav aria-label="Main" className="nav-desktop">
             <Link href="/shop?tag=new&sort=newest" className={path === "/shop" ? "" : ""}>New Arrivals</Link>
             {MENUS.map((m) => (
@@ -98,7 +99,7 @@ function MobileMenu({ open }: { open: boolean }) {
   const [acc, setAcc] = useState<string | null>(null);
   return (
     <Overlay open={open} onClose={close} label="Menu" side="left" className="drawer mob-menu">
-      <div className="drawer-head"><span className="wordmark sm">MAMBA <span>BOUTIQUE</span></span></div>
+      <div className="drawer-head"><Logo className="sm" /></div>
       <nav aria-label="Mobile" className="mob-nav">
         <Link href="/shop?tag=new&sort=newest" onClick={close}>New Arrivals</Link>
         {MENUS.map((m) => (

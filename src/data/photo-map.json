@@ -1,0 +1,415 @@
+{
+ "_legend": "match: exact = same garment type and colour; approx = same garment type, nearest colour/style; fallback = no photo for this colour, product's main photo reused; none = no suitable photo",
+ "sh1": [
+  [
+   "01-shirts-white",
+   "exact"
+  ],
+  [
+   "01-shirts-white",
+   "fallback"
+  ]
+ ],
+ "sh2": [
+  [
+   "55-banners-mens-hero",
+   "approx"
+  ],
+  [
+   "03-shirts-red-check",
+   "approx"
+  ]
+ ],
+ "sh3": [
+  [
+   "04-shirts-charcoal-check",
+   "approx"
+  ],
+  [
+   "04-shirts-charcoal-check",
+   "fallback"
+  ]
+ ],
+ "sh4": [
+  [
+   "02-shirts-sky-blue",
+   "exact"
+  ],
+  [
+   "02-shirts-sky-blue",
+   "fallback"
+  ]
+ ],
+ "sh5": [
+  [
+   "06-shirts-cream",
+   "approx"
+  ],
+  [
+   "06-shirts-cream",
+   "fallback"
+  ]
+ ],
+ "sh6": [
+  [
+   "05-shirts-denim",
+   "approx"
+  ],
+  [
+   "05-shirts-denim",
+   "fallback"
+  ]
+ ],
+ "cg1": [
+  [
+   "09-cargos-olive-cargo",
+   "exact"
+  ],
+  [
+   "07-cargos-black-cargo",
+   "exact"
+  ],
+  [
+   "08-cargos-sand-cargo",
+   "approx"
+  ]
+ ],
+ "cg2": [
+  [
+   "12-cargos-street-look",
+   "approx"
+  ],
+  [
+   "07-cargos-black-cargo",
+   "approx"
+  ]
+ ],
+ "cg3": [
+  [
+   "10-cargos-utility",
+   "approx"
+  ],
+  [
+   "10-cargos-utility",
+   "fallback"
+  ]
+ ],
+ "cg4": [
+  [
+   "pending",
+   "none"
+  ],
+  [
+   "pending",
+   "none"
+  ]
+ ],
+ "tr1": [
+  [
+   "13-track-black",
+   "exact"
+  ],
+  [
+   "18-track-flat-lay",
+   "approx"
+  ],
+  [
+   "14-track-taupe",
+   "approx"
+  ],
+  [
+   "14-track-taupe",
+   "approx"
+  ]
+ ],
+ "tr2": [
+  [
+   "15-track-side-stripe",
+   "approx"
+  ],
+  [
+   "15-track-side-stripe",
+   "exact"
+  ]
+ ],
+ "tr3": [
+  [
+   "18-track-flat-lay",
+   "approx"
+  ],
+  [
+   "15-track-side-stripe",
+   "approx"
+  ]
+ ],
+ "tr4": [
+  [
+   "13-track-black",
+   "approx"
+  ],
+  [
+   "17-track-red",
+   "approx"
+  ]
+ ],
+ "jn1": [
+  [
+   "26-denim-mid-blue",
+   "exact"
+  ],
+  [
+   "27-denim-dark-wash",
+   "approx"
+  ]
+ ],
+ "jn2": [
+  [
+   "25-denim-blue-fit",
+   "approx"
+  ],
+  [
+   "25-denim-blue-fit",
+   "fallback"
+  ]
+ ],
+ "jn3": [
+  [
+   "29-denim-stack",
+   "approx"
+  ],
+  [
+   "30-denim-rail",
+   "approx"
+  ]
+ ],
+ "jn4": [
+  [
+   "27-denim-dark-wash",
+   "approx"
+  ],
+  [
+   "27-denim-dark-wash",
+   "fallback"
+  ]
+ ],
+ "zp1": [
+  [
+   "33-zip-black",
+   "exact"
+  ],
+  [
+   "33-zip-black",
+   "fallback"
+  ]
+ ],
+ "zp2": [
+  [
+   "36-zip-zip-detail",
+   "approx"
+  ],
+  [
+   "31-zip-orange",
+   "approx"
+  ]
+ ],
+ "zp3": [
+  [
+   "34-zip-grey",
+   "approx"
+  ],
+  [
+   "35-zip-cream",
+   "approx"
+  ]
+ ],
+ "ku1": [
+  [
+   "19-kurtas-haldi-yellow",
+   "approx"
+  ],
+  [
+   "19-kurtas-haldi-yellow",
+   "fallback"
+  ]
+ ],
+ "ku2": [
+  [
+   "20-kurtas-mehendi-mint",
+   "approx"
+  ],
+  [
+   "20-kurtas-mehendi-mint",
+   "fallback"
+  ]
+ ],
+ "ku3": [
+  [
+   "58-banners-ivory-detail",
+   "exact"
+  ],
+  [
+   "21-kurtas-plum",
+   "approx"
+  ]
+ ],
+ "ku4": [
+  [
+   "23-kurtas-navy-detail",
+   "exact"
+  ],
+  [
+   "23-kurtas-navy-detail",
+   "fallback"
+  ]
+ ],
+ "kd1": [
+  [
+   "37-kids-print-shirt",
+   "exact"
+  ],
+  [
+   "37-kids-print-shirt",
+   "fallback"
+  ]
+ ],
+ "kd2": [
+  [
+   "40-kids-party-shirts",
+   "exact"
+  ],
+  [
+   "40-kids-party-shirts",
+   "fallback"
+  ]
+ ],
+ "kd3": [
+  [
+   "39-kids-sand-outfit",
+   "approx"
+  ],
+  [
+   "39-kids-sand-outfit",
+   "fallback"
+  ]
+ ],
+ "kd4": [
+  [
+   "38-kids-black-tee",
+   "approx"
+  ],
+  [
+   "38-kids-black-tee",
+   "fallback"
+  ]
+ ],
+ "kd5": [
+  [
+   "28-denim-folded",
+   "approx"
+  ],
+  [
+   "28-denim-folded",
+   "fallback"
+  ]
+ ],
+ "kd6": [
+  [
+   "39-kids-sand-outfit",
+   "approx"
+  ],
+  [
+   "39-kids-sand-outfit",
+   "fallback"
+  ]
+ ],
+ "kd7": [
+  [
+   "42-kids-blue-kurta",
+   "approx"
+  ],
+  [
+   "42-kids-blue-kurta",
+   "fallback"
+  ]
+ ],
+ "kd8": [
+  [
+   "41-kids-waistcoat",
+   "approx"
+  ],
+  [
+   "41-kids-waistcoat",
+   "exact"
+  ]
+ ],
+ "fw1": [
+  [
+   "48-footwear-white",
+   "exact"
+  ],
+  [
+   "48-footwear-white",
+   "fallback"
+  ]
+ ],
+ "fw2": [
+  [
+   "47-footwear-coral",
+   "approx"
+  ],
+  [
+   "47-footwear-coral",
+   "fallback"
+  ]
+ ],
+ "fw3": [
+  [
+   "pending",
+   "none"
+  ],
+  [
+   "pending",
+   "none"
+  ]
+ ],
+ "fw4": [
+  [
+   "pending",
+   "none"
+  ],
+  [
+   "pending",
+   "none"
+  ]
+ ],
+ "cp1": [
+  [
+   "50-caps-washed-grey",
+   "approx"
+  ],
+  [
+   "50-caps-washed-grey",
+   "fallback"
+  ]
+ ],
+ "cp2": [
+  [
+   "52-caps-green",
+   "approx"
+  ],
+  [
+   "53-caps-rust",
+   "approx"
+  ]
+ ],
+ "cp3": [
+  [
+   "49-caps-white",
+   "approx"
+  ],
+  [
+   "49-caps-white",
+   "fallback"
+  ]
+ ]
+}

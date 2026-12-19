@@ -21,7 +21,7 @@ function Body({ init }: { init: { productId?: string; sku?: string } }) {
   const text = useMemo(() => {
     const origin = typeof window === "undefined" ? "" : window.location.origin;
     const url = `${origin}/products/${p.slug}?colour=${encodeURIComponent(v.colourName)}&size=${encodeURIComponent(v.size)}`;
-    return `Hello Mamba Boutique, is ${p.title}, code ${v.sku}, in ${v.colourName}, size ${v.size} available at ${BRANCHES.find((b) => b.id === branch)!.name}? ${url}`;
+    return `Hello Clothing Hub, is ${p.title}, code ${v.sku}, in ${v.colourName}, size ${v.size} available at ${BRANCHES.find((b) => b.id === branch)!.name}? ${url}`;
   }, [p, v, branch]);
   const copy = async () => { try { await navigator.clipboard.writeText(text); toast("Enquiry copied"); } catch { toast("Select the text above and copy it"); } };
   return (

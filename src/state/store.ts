@@ -4,7 +4,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import { getProduct, getVariant, totalStock } from "@/lib/catalogue";
 import { isValidCoupon, priceCart } from "@/lib/pricing";
 
-export const STORAGE_KEY = "mamba-demo-state-v1";
+export const STORAGE_KEY = "clothinghub-demo-state-v1";
 export type Line = { sku: string; qty: number };
 
 type Shop = {

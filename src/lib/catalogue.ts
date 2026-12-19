@@ -2,28 +2,26 @@ import { products, completeTheLook, type Product } from "@/data/products";
 import { imgPath } from "./config";
 import { pct } from "./format";
 
-export type Stock = { thane: number; mulund: number };
+export type Stock = { store1: number; store2: number };
 export type Media = { src: string; alt: string; kind: "front" | "back" | "model" | "fabric" };
 export type Variant = { sku: string; productId: string; colourIndex: number; colourName: string; colourHex: string; size: string; media: Media[]; stock: Stock };
 
 const hash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 /** Sample availability only. Fixed overrides match section 07 of the brief. */
-const OVERRIDES: Record<string, Stock> = { "tr1-0-L": { thane: 3, mulund: 0 }, "tr1-2-XL": { thane: 2, mulund: 4 }, "tr1-1-XXL": { thane: 0, mulund: 0 } };
+const OVERRIDES: Record<string, Stock> = { "tr1-0-L": { store1: 3, store2: 0 }, "tr1-2-XL": { store1: 2, store2: 4 }, "tr1-1-XXL": { store1: 0, store2: 0 } };
 function stockFor(id: string, ci: number, size: string): Stock {
   const k = `${id}-${ci}-${size}`;
   if (OVERRIDES[k]) return OVERRIDES[k];
   const h = hash(k), t = h % 9, m = (h >>> 5) % 9;
-  return { thane: t < 2 ? 0 : t - 1, mulund: m < 2 ? 0 : m - 1 };
+  return { store1: t < 2 ? 0 : t - 1, store2: m < 2 ? 0 : m - 1 };
 }
 
 function build(p: Product): Variant[] {
   const out: Variant[] = [];
   p.colours.forEach((c, ci) => {
-    const views = (["front", "back", "model", "fabric"] as const).map((kind) => ({
-      kind, src: imgPath(p.id, ci, kind),
-      alt: `${p.title} in ${c.name}, ${{ front: "front view", back: "back view", model: "worn by a model", fabric: "fabric close-up" }[kind]}`,
-    }));
-    p.sizes.forEach((size) => out.push({ sku: `MB-${p.id.toUpperCase()}-${c.name.replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase()}-${size.replace(/[^A-Za-z0-9]/g, "")}`, productId: p.id, colourIndex: ci, colourName: c.name, colourHex: c.hex, size, media: views, stock: stockFor(p.id, ci, size) }));
+    // One real photograph per colour. Unrelated photos are never presented as extra angles of the same item.
+    const views = [{ kind: "front" as const, src: imgPath(p.id, ci, "front"), alt: `${p.title} in ${c.name}` }];
+    p.sizes.forEach((size) => out.push({ sku: `CH-${p.id.toUpperCase()}-${c.name.replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase()}-${size.replace(/[^A-Za-z0-9]/g, "")}`, productId: p.id, colourIndex: ci, colourName: c.name, colourHex: c.hex, size, media: views, stock: stockFor(p.id, ci, size) }));
   });
   return out;
 }
@@ -41,7 +39,7 @@ export const variantsOf = (id: string) => localCatalogue.variants(id);
 export const getVariant = (sku: string) => localCatalogue.variant(sku);
 export const allVariants = () => [...bySku.values()];
 export const findVariant = (id: string, colour: number, size: string) => variantsOf(id).find((v) => v.colourIndex === colour && v.size === size);
-export const totalStock = (v: Pick<Variant, "stock">) => v.stock.thane + v.stock.mulund;
+export const totalStock = (v: Pick<Variant, "stock">) => v.stock.store1 + v.stock.store2;
 export const discountOf = (p: Product) => pct(p.mrpPaise, p.pricePaise);
 export const colourIndexByName = (p: Product, name?: string | null) => Math.max(0, p.colours.findIndex((c) => c.name.toLowerCase() === (name ?? "").toLowerCase()));
 export const lookFor = (p: Product) => (completeTheLook[p.category] ?? completeTheLook[p.department === "kids" ? "kids" : p.department] ?? []).filter((i) => i !== p.id).slice(0, 4);

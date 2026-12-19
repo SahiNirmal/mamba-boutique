@@ -83,7 +83,7 @@ export function HomeView() {
 
       <section className="wed-feature" aria-labelledby="h-wed">
         <div className="wrap wed-in">
-          <Img className="wed-img" src={SITE.weddingPortrait} alt="Two men in ivory and maroon kurtas beneath a maroon arch" width={900} height={1100} />
+          <Img className="wed-img" src={SITE.weddingPortrait} alt="An ivory embroidered sherwani with a red pocket square on a hanger" width={900} height={1100} />
           <div className="wed-copy"><h2 id="h-wed" className="serif">The Wedding Edit</h2><div className="gold-rule" /><p>Haldi, mehendi, the wedding and the reception. Kurtas for him, ethnic sets for the little ones and festive footwear to finish.</p><Link href="/wedding" className="btn btn-gold">Explore Collection</Link></div>
         </div>
       </section>

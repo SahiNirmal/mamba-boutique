@@ -1,0 +1,84 @@
+product_id,product,colour,photo,match
+sh1,Oxford White Shirt,White,01-shirts-white.jpg,exact
+sh1,Oxford White Shirt,Sky,01-shirts-white.jpg,fallback
+sh2,Midnight Black Shirt,Black,55-banners-mens-hero.jpg,approx
+sh2,Midnight Black Shirt,Maroon,03-shirts-red-check.jpg,approx
+sh3,Olive Check Shirt,Olive,04-shirts-charcoal-check.jpg,approx
+sh3,Olive Check Shirt,Navy,04-shirts-charcoal-check.jpg,fallback
+sh4,Sky Stripe Shirt,Sky,02-shirts-sky-blue.jpg,exact
+sh4,Sky Stripe Shirt,Grey,02-shirts-sky-blue.jpg,fallback
+sh5,Sand Linen Blend Shirt,Sand,06-shirts-cream.jpg,approx
+sh5,Sand Linen Blend Shirt,White,06-shirts-cream.jpg,fallback
+sh6,Navy Print Shirt,Navy,05-shirts-denim.jpg,approx
+sh6,Navy Print Shirt,Forest,05-shirts-denim.jpg,fallback
+cg1,Premium Baggy Cargo Pants,Olive,09-cargos-olive-cargo.jpg,exact
+cg1,Premium Baggy Cargo Pants,Black,07-cargos-black-cargo.jpg,exact
+cg1,Premium Baggy Cargo Pants,Khaki,08-cargos-sand-cargo.jpg,approx
+cg2,Relaxed Cargo Pants,Khaki,12-cargos-street-look.jpg,approx
+cg2,Relaxed Cargo Pants,Black,07-cargos-black-cargo.jpg,approx
+cg3,Utility Jogger Cargo,Charcoal,10-cargos-utility.jpg,approx
+cg3,Utility Jogger Cargo,Olive,10-cargos-utility.jpg,fallback
+cg4,Straight Fit Cargo,Stone,(placeholder tile),none
+cg4,Straight Fit Cargo,Navy,(placeholder tile),none
+tr1,Premium Relaxed Fit Track Pants,Black,13-track-black.jpg,exact
+tr1,Premium Relaxed Fit Track Pants,Navy,18-track-flat-lay.jpg,approx
+tr1,Premium Relaxed Fit Track Pants,Grey,14-track-taupe.jpg,approx
+tr1,Premium Relaxed Fit Track Pants,Olive,14-track-taupe.jpg,approx
+tr2,Tapered Track Pants,Grey,15-track-side-stripe.jpg,approx
+tr2,Tapered Track Pants,Black,15-track-side-stripe.jpg,exact
+tr3,Zip Pocket Track Pants,Navy,18-track-flat-lay.jpg,approx
+tr3,Zip Pocket Track Pants,Charcoal,15-track-side-stripe.jpg,approx
+tr4,Classic Track Pants,Black,13-track-black.jpg,approx
+tr4,Classic Track Pants,Maroon,17-track-red.jpg,approx
+jn1,Straight Fit Jeans,Mid Blue,26-denim-mid-blue.jpg,exact
+jn1,Straight Fit Jeans,Black,27-denim-dark-wash.jpg,approx
+jn2,Baggy Fit Jeans,Light Blue,25-denim-blue-fit.jpg,approx
+jn2,Baggy Fit Jeans,Charcoal,25-denim-blue-fit.jpg,fallback
+jn3,Washed Denim Jeans,Washed,29-denim-stack.jpg,approx
+jn3,Washed Denim Jeans,Indigo,30-denim-rail.jpg,approx
+jn4,Slim Fit Jeans,Indigo,27-denim-dark-wash.jpg,approx
+jn4,Slim Fit Jeans,Black,27-denim-dark-wash.jpg,fallback
+zp1,Classic Zip Jacket,Black,33-zip-black.jpg,exact
+zp1,Classic Zip Jacket,Navy,33-zip-black.jpg,fallback
+zp2,Colour Block Zip Jacket,Navy,36-zip-zip-detail.jpg,approx
+zp2,Colour Block Zip Jacket,Red,31-zip-orange.jpg,approx
+zp3,Ribbed Zip Jacket,Charcoal,34-zip-grey.jpg,approx
+zp3,Ribbed Zip Jacket,Sand,35-zip-cream.jpg,approx
+ku1,Haldi Yellow Kurta,Haldi Yellow,19-kurtas-haldi-yellow.jpg,approx
+ku1,Haldi Yellow Kurta,Mustard,19-kurtas-haldi-yellow.jpg,fallback
+ku2,Mehendi Green Kurta,Mehendi Green,20-kurtas-mehendi-mint.jpg,approx
+ku2,Mehendi Green Kurta,Teal,20-kurtas-mehendi-mint.jpg,fallback
+ku3,Ivory Wedding Kurta,Ivory,58-banners-ivory-detail.jpg,exact
+ku3,Ivory Wedding Kurta,Maroon,21-kurtas-plum.jpg,approx
+ku4,Midnight Reception Kurta,Midnight,23-kurtas-navy-detail.jpg,exact
+ku4,Midnight Reception Kurta,Black,23-kurtas-navy-detail.jpg,fallback
+kd1,Kids Printed Shirt,Sky,37-kids-print-shirt.jpg,exact
+kd1,Kids Printed Shirt,Mustard,37-kids-print-shirt.jpg,fallback
+kd2,Kids Check Shirt,Red,40-kids-party-shirts.jpg,exact
+kd2,Kids Check Shirt,Forest,40-kids-party-shirts.jpg,fallback
+kd3,Kids Play Coordinated Set,Teal,39-kids-sand-outfit.jpg,approx
+kd3,Kids Play Coordinated Set,Mustard,39-kids-sand-outfit.jpg,fallback
+kd4,Kids Weekend Coordinated Set,Grey,38-kids-black-tee.jpg,approx
+kd4,Kids Weekend Coordinated Set,Navy,38-kids-black-tee.jpg,fallback
+kd5,Kids Denim Jeans,Mid Blue,28-denim-folded.jpg,approx
+kd5,Kids Denim Jeans,Indigo,28-denim-folded.jpg,fallback
+kd6,Kids Cargo Pants,Olive,39-kids-sand-outfit.jpg,approx
+kd6,Kids Cargo Pants,Khaki,39-kids-sand-outfit.jpg,fallback
+kd7,Kids Festive Kurta Set,Ivory,42-kids-blue-kurta.jpg,approx
+kd7,Kids Festive Kurta Set,Haldi Yellow,42-kids-blue-kurta.jpg,fallback
+kd8,Kids Party Waistcoat Set,Midnight,41-kids-waistcoat.jpg,approx
+kd8,Kids Party Waistcoat Set,Maroon,41-kids-waistcoat.jpg,exact
+fw1,Street Low Sneakers,White,48-footwear-white.jpg,exact
+fw1,Street Low Sneakers,Black,48-footwear-white.jpg,fallback
+fw2,Court Runner Sneakers,Grey,47-footwear-coral.jpg,approx
+fw2,Court Runner Sneakers,Navy,47-footwear-coral.jpg,fallback
+fw3,Festive Strap Sandals,Tan,(placeholder tile),none
+fw3,Festive Strap Sandals,Brown,(placeholder tile),none
+fw4,Everyday Comfort Clogs,Black,(placeholder tile),none
+fw4,Everyday Comfort Clogs,Olive,(placeholder tile),none
+cp1,Classic Baseball Cap,Black,50-caps-washed-grey.jpg,approx
+cp1,Classic Baseball Cap,Navy,50-caps-washed-grey.jpg,fallback
+cp2,Two-Tone Trucker Cap,Olive,52-caps-green.jpg,approx
+cp2,Two-Tone Trucker Cap,Maroon,53-caps-rust.jpg,approx
+cp3,Flat Brim Snapback,Stone,49-caps-white.jpg,approx
+cp3,Flat Brim Snapback,Black,49-caps-white.jpg,fallback

@@ -6,9 +6,9 @@ import { SITE } from "@/lib/config";
 import { Img } from "./Img";
 
 const SLIDES = [
-  { id: "men", h: "OWN YOUR STYLE.", sub: "Everyday essentials. Extraordinary fits.", cta: "SHOP MEN", href: "/shop?dept=men", img: SITE.hero.men, tone: "dark", alt: "Two men in a black zip jacket with olive cargo pants and an Oxford white shirt with blue jeans" },
-  { id: "kids", h: "LITTLE LEGENDS. BIG STYLE.", sub: "Fashion made for their adventures.", cta: "SHOP KIDS", href: "/shop?dept=kids", img: SITE.hero.kids, tone: "dark", alt: "Two children in colourful play clothes against a sunny yellow wall" },
-  { id: "wedding", h: "THE WEDDING EDIT", sub: "Traditions, tailored for today.", cta: "EXPLORE COLLECTION", href: "/wedding", img: SITE.hero.wedding, tone: "light", alt: "Two men in ivory and maroon kurtas in front of an arch" },
+  { id: "men", h: "OWN YOUR STYLE.", sub: "Everyday essentials. Extraordinary fits.", cta: "SHOP MEN", href: "/shop?dept=men", img: SITE.hero.men, tone: "light", alt: "Close-up of a man adjusting a dark overshirt over a white tee" },
+  { id: "kids", h: "LITTLE LEGENDS. BIG STYLE.", sub: "Fashion made for their adventures.", cta: "SHOP KIDS", href: "/shop?dept=kids", img: SITE.hero.kids, tone: "dark", alt: "A rail of soft pastel kids’ clothes on wooden hangers" },
+  { id: "wedding", h: "THE WEDDING EDIT", sub: "Traditions, tailored for today.", cta: "EXPLORE COLLECTION", href: "/wedding", img: SITE.hero.wedding, tone: "light", alt: "A groom in an ivory sherwani seated beside a bride in a red lehenga" },
 ] as const;
 
 export function Hero() {

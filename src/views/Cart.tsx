@@ -37,7 +37,7 @@ function Bag() {
   const items = resolveLines(lines), t = totalsFor(lines, coupon);
   const apply = () => {
     const r = applyCoupon(code);
-    setCmsg(r === "applied" ? { t: "ok", m: `${COUPON.code} applied. ${COUPON.percent}% off after combo savings.` } : r === "already" ? { t: "bad", m: "A coupon is already applied. Remove it to use another." } : { t: "bad", m: "That coupon code isn’t valid. Try MAMBA10." });
+    setCmsg(r === "applied" ? { t: "ok", m: `${COUPON.code} applied. ${COUPON.percent}% off after combo savings.` } : r === "already" ? { t: "bad", m: "A coupon is already applied. Remove it to use another." } : { t: "bad", m: "That coupon code isn’t valid. Try HUB10." });
     if (r === "applied") setCode("");
   };
   if (!items.length) return <div className="wrap page-pad"><h1 className="h-xl">Your bag</h1><div className="empty"><h2 className="h-md">Your bag is empty</h2><p className="muted">Add something you like and it will wait for you here.</p><div className="row-gap"><Link href="/shop?tag=new&sort=newest" className="btn btn-solid">Shop New Arrivals</Link><button type="button" className="btn btn-solid" disabled>Proceed to Checkout</button></div></div></div>;
@@ -83,7 +83,7 @@ function Bag() {
           <h2 className="h-md">Summary</h2>
           <div className="coupon">
             {coupon ? <div className="coupon-on"><span><b>{coupon}</b> applied</span><button type="button" className="link-btn" onClick={() => { removeCoupon(); setCmsg({ t: "ok", m: "Coupon removed." }); }}>Remove coupon</button></div> : (
-              <form onSubmit={(e) => { e.preventDefault(); apply(); }}><label className="sel"><span>Demo coupon code</span><div className="coupon-row"><input value={code} onChange={(e) => setCode(e.target.value)} placeholder="MAMBA10" autoCapitalize="characters" /><button type="submit" className="btn btn-outline">Apply</button></div></label></form>)}
+              <form onSubmit={(e) => { e.preventDefault(); apply(); }}><label className="sel"><span>Demo coupon code</span><div className="coupon-row"><input value={code} onChange={(e) => setCode(e.target.value)} placeholder="HUB10" autoCapitalize="characters" /><button type="submit" className="btn btn-outline">Apply</button></div></label></form>)}
             <p className={`hint ${cmsg?.t === "bad" ? "warn" : ""}`} role="status">{cmsg?.m}</p>
           </div>
           <Summary coupon={coupon} lines={lines} />
@@ -96,7 +96,7 @@ function Bag() {
 }
 
 const STATES = ["Maharashtra", "Gujarat", "Goa", "Karnataka", "Delhi", "Rajasthan", "Madhya Pradesh", "Tamil Nadu", "Telangana", "Uttar Pradesh", "West Bengal", "Other"];
-const SAMPLE = { name: "Demo Customer", phone: "9000000001", street: "12 Sample Street", city: "Thane", state: "Maharashtra", pin: "400000" };
+const SAMPLE = { name: "Demo Customer", phone: "9000000001", street: "12 Sample Street", city: "Sample City", state: "Maharashtra", pin: "400000" };
 
 function Checkout() {
   const { lines, coupon, clearBag } = useShop();
@@ -107,7 +107,7 @@ function Checkout() {
   useEffect(() => { document.body.classList.add("in-checkout"); return () => document.body.classList.remove("in-checkout"); }, []);
   const items = resolveLines(lines), t = totalsFor(lines, coupon);
 
-  const shortages = (b: string) => items.filter((l) => l.qty > l.v.stock[b as "thane"]).map((l) => `${l.p.title}, ${l.v.colourName}, ${l.v.size}: need ${l.qty}, has ${l.v.stock[b as "thane"]}`);
+  const shortages = (b: string) => items.filter((l) => l.qty > l.v.stock[b as "store1"]).map((l) => `${l.p.title}, ${l.v.colourName}, ${l.v.size}: need ${l.qty}, has ${l.v.stock[b as "store1"]}`);
   const ok = BRANCHES.filter((b) => shortages(b.id).length === 0);
   const set = (k: keyof typeof f, v: string) => { setF((s) => ({ ...s, [k]: v })); setErrors((e) => ({ ...e, [k]: "" })); };
 
@@ -130,7 +130,7 @@ function Checkout() {
   if (done) return (
     <div className="wrap page-pad success" role="status">
       <h1 className="h-xl">Demo Order Successful!</h1>
-      <p>Thank you for shopping with Mamba Boutique.</p>
+      <p>Thank you for shopping with Clothing Hub.</p>
       <p className="order-id">Order ID — {DEMO_ORDER_ID}</p>
       <p className="muted">{done.units} item{done.units === 1 ? "" : "s"}, {inr(done.total)}. This was a demonstration. No payment was taken and no order was placed.</p>
       <div className="row-gap"><Link className="btn btn-solid" href="/shop">Continue Shopping</Link></div>

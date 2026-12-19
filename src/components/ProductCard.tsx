@@ -22,7 +22,6 @@ export function ProductCard({ p, priority, onNavigate }: { p: Product; priority?
         onTouchEnd={(e) => { if (sx.current !== null && Math.abs(e.changedTouches[0].clientX - sx.current) > 30) setAlt((a) => !a); sx.current = null; }}>
         <Link href={href} onClick={onNavigate} aria-label={`${p.title}, ${inr(p.pricePaise)}`} tabIndex={-1}>
           <Img className="card-img a" src={imgPath(p.id, ci, "front")} alt={`${p.title} in ${p.colours[ci].name}`} name={p.title} eager={priority} width={800} height={1000} />
-          <Img className="card-img b" src={imgPath(p.id, ci, "model")} alt={`${p.title} in ${p.colours[ci].name}, worn by a model`} name={p.title} width={800} height={1000} />
         </Link>
         {isNew(p) && <span className="badge-new">New</span>}
         <HeartButton id={p.id} className="card-heart" />
